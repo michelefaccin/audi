@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Audi — Corvara / Cortina (14 dic 2026 – 4 apr 2027)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM PURO CSS (ZERO DIPENDENZE ESTERNE FRAGILI)
+       ========================================================================== */
+    :root {
+      --audi-red: #bb0a30;
+      --audi-red-hover: #990827;
+      --audi-dark: #111317;
+      --audi-slate: #1e232b;
+
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+
+      /* Stati Giorno */
+      --disp-bg: #ecfdf5;
+      --disp-border: #10b981;
+      --disp-text: #065f46;
+      --disp-badge: #059669;
+
+      --opz-bg: #fffbeb;
+      --opz-border: #f59e0b;
+      --opz-text: #92400e;
+      --opz-badge: #d97706;
+
+      --no-bg: #fff1f2;
+      --no-border: #f43f5e;
+      --no-text: #9f1239;
+      --no-badge: #e11d48;
+
+      --empty-bg: #f8fafc;
+      --empty-border: #cbd5e1;
+      --empty-text: #475569;
+      --empty-badge: #64748b;
+
+      /* Confermato Audi */
+      --conf-ring: #047857;
+      --conf-bg-header: #064e3b;
+      --conf-badge-bg: #047857;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       HEADER PRINCIPALE
+       ========================================================================== */
+    .app-header {
+      background-color: var(--audi-dark);
+      color: #ffffff;
+      border-bottom: 1px solid #262c36;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .audi-rings {
+      background: #181c23;
+      border: 1px solid #2e3542;
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .pill-audi {
+      background: rgba(187, 10, 48, 0.22);
+      color: #fecdd3;
+      border: 1px solid rgba(187, 10, 48, 0.55);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .period-tag {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--audi-red);
+      color: #ffffff;
+      border-color: var(--audi-red);
+    }
+    .btn-primary:hover {
+      background-color: var(--audi-red-hover);
+    }
+
+    .btn-dark {
+      background-color: #1f2530;
+      color: #f1f5f9;
+      border-color: #333c4d;
+    }
+    .btn-dark:hover {
+      background-color: #2c3444;
+    }
+
+    .btn-danger-outline {
+      background-color: #181b22;
+      color: #fda4af;
+      border-color: #3f222a;
+    }
+    .btn-danger-outline:hover {
+      background-color: #3b131d;
+      border-color: #881337;
+    }
+
+    .btn-light {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    .btn-light:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       CONTENUTO PRINCIPALE & CARD
+       ========================================================================== */
+    main.main-content {
+      flex: 1;
+      padding: 22px 0 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       SEZIONE ECONOMICA: COMPENSI + TRASFERTE A BLOCCHI + TOTALI
+       ========================================================================== */
+    .econ-top-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .daily-rate-box {
+      grid-column: span 3;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-compenso-certo {
+      grid-column: span 4;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-compenso-possibile {
+      grid-column: span 5;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input-with-unit {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 9px 34px 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-med);
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .num-input:focus {
+      border-color: var(--audi-red);
+      box-shadow: 0 0 0 3px rgba(187, 10, 48, 0.14);
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .kpi-overline {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Riquadri affiancati Costi Trasferta */
+    .transfer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .transfer-card {
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .transfer-card-safe {
+      background-color: #f0fdf4;
+      border: 1.5px solid #86efac;
+    }
+
+    .transfer-card-pending {
+      background-color: #fffbeb;
+      border: 1.5px solid #fde68a;
+    }
+
+    .transfer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .transfer-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .transfer-subtitle {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .transfer-total-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .transfer-total-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .transfer-total-amount {
+      font-size: 24px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .transfer-controls {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .fixed-param-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px dashed #94a3b8;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .fixed-param-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .fixed-param-value {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .formula-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 3 Riquadri Riepilogativi Finali */
+    .final-totals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .final-box {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .final-box-certo {
+      background: #064e3b;
+      color: #ecfdf5;
+    }
+
+    .final-box-attesa {
+      background: #78350f;
+      color: #fffbeb;
+    }
+
+    .final-box-potenziale {
+      background: var(--audi-dark);
+      color: #ffffff;
+      border: 1.5px solid #334155;
+    }
+
+    .final-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    .final-amount {
+      font-size: 27px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      margin: 5px 0 3px;
+    }
+
+    .final-detail {
+      font-size: 12px;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       CONTATORI GIORNI & BARRA FILTRI
+       ========================================================================== */
+    .counters-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .counter-pill {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+
+    .counter-pill:hover {
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    .counter-pill.active-filter {
+      box-shadow: 0 0 0 2px var(--audi-dark);
+      border-color: var(--audi-dark);
+    }
+
+    .counter-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .counter-desc {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .counter-num {
+      font-size: 24px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-med);
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .filter-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .filter-btn.active {
+      background: var(--audi-dark);
+      color: #ffffff;
+      border-color: var(--audi-dark);
+    }
+
+    .search-and-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-med);
+      font-size: 12.5px;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--audi-red);
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* ==========================================================================
+       CALENDARIO 16 SETTIMANE (7 GIORNI: LUN -> DOM) + COLONNA SETTIMANA/NOTA
+       ========================================================================== */
+    .calendar-wrapper {
+      overflow-x: auto;
+    }
+
+    .calendar-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 1120px;
+    }
+
+    .calendar-table thead th {
+      background: var(--audi-dark);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 11px 8px;
+      text-align: left;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .calendar-table thead th:first-child {
+      border-top-left-radius: var(--radius-md);
+      padding-left: 12px;
+      width: 190px;
+    }
+
+    .calendar-table thead th:last-child {
+      border-top-right-radius: var(--radius-md);
+    }
+
+    .calendar-table tbody tr td {
+      padding: 8px 5px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    .calendar-table tbody tr:hover td {
+      background: #f8fafc;
+    }
+
+    .week-info-cell {
+      padding-left: 12px !important;
+      padding-right: 10px !important;
+      width: 190px;
+    }
+
+    .week-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .week-num-badge {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .week-range-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .week-note-input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 11.5px;
+      color: #1e293b;
+      resize: vertical;
+      min-height: 48px;
+      line-height: 1.3;
+    }
+
+    .week-note-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--audi-red);
+    }
+
+    /* Singola Cella Giorno */
+    .day-card {
+      border-radius: 10px;
+      border: 2px solid var(--empty-border);
+      background: var(--empty-bg);
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 98px;
+      justify-content: space-between;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      position: relative;
+    }
+
+    .day-card.status-DISP {
+      background-color: var(--disp-bg);
+      border-color: var(--disp-border);
+      color: var(--disp-text);
+    }
+
+    .day-card.status-OPZ {
+      background-color: var(--opz-bg);
+      border-color: var(--opz-border);
+      color: var(--opz-text);
+    }
+
+    .day-card.status-NO {
+      background-color: var(--no-bg);
+      border-color: var(--no-border);
+      color: var(--no-text);
+    }
+
+    .day-card.status-EMPTY {
+      background-color: var(--empty-bg);
+      border-color: var(--empty-border);
+      color: var(--empty-text);
+    }
+
+    /* Evidenziazione forte quando Confermato Audi = true */
+    .day-card.is-confirmed {
+      border-color: var(--conf-ring) !important;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.28);
+      background-image: linear-gradient(to bottom, rgba(16, 185, 129, 0.12), rgba(255, 255, 255, 0));
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .day-date-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .day-weekday-short {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    /* Pulsante ciclo stato */
+    .status-cycle-btn {
+      width: 100%;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      transition: filter 0.12s ease, transform 0.08s ease;
+    }
+
+    .status-cycle-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .status-cycle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-st-DISP {
+      background: var(--disp-badge);
+      color: #ffffff;
+    }
+
+    .btn-st-OPZ {
+      background: var(--opz-badge);
+      color: #ffffff;
+    }
+
+    .btn-st-NO {
+      background: var(--no-badge);
+      color: #ffffff;
+    }
+
+    .btn-st-EMPTY {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    /* Spunta Confermato Audi */
+    .audi-confirm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding-top: 3px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.12);
+    }
+
+    .audi-confirm-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      width: 100%;
+    }
+
+    .audi-confirm-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #047857;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .confirmed-pill {
+      background: var(--conf-badge-bg);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-left: auto;
+    }
+
+    /* ==========================================================================
+       RIEPILOGO TESTUALE PER STEFANIA
+       ========================================================================== */
+    .summary-textarea {
+      width: 100%;
+      min-height: 230px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-med);
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       TOAST & MODALE DI RIPRISTINO (NO ALERT/CONFIRM)
+       ========================================================================== */
+    .toast-stack {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid #10b981;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .empty-filter-box {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    footer.app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 16px;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE & STAMPA
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .econ-top-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .daily-rate-box {
+        grid-column: span 2;
+      }
+      .kpi-compenso-certo,
+      .kpi-compenso-possibile {
+        grid-column: span 1;
+      }
+      .transfer-grid {
+        grid-template-columns: 1fr;
+      }
+      .final-totals-grid {
+        grid-template-columns: 1fr;
+      }
+      .counters-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .econ-top-row {
+        grid-template-columns: 1fr;
+      }
+      .daily-rate-box,
+      .kpi-compenso-certo,
+      .kpi-compenso-possibile {
+        grid-column: span 1;
+      }
+      .transfer-controls {
+        grid-template-columns: 1fr;
+      }
+      .counters-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card {
+        box-shadow: none;
+        border-color: #cbd5e1;
+      }
+      .calendar-wrapper {
+        overflow: visible;
+      }
+      .calendar-table {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenitore notifiche Toast -->
+  <div id="toastStack" class="toast-stack no-print" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="app-header no-print">
+    <div class="container header-inner">
+      <div class="brand-box">
+        <div class="audi-rings" aria-hidden="true">
+          <svg width="58" height="20" viewBox="0 0 88 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="15" cy="15" r="11" stroke="#FFFFFF" stroke-width="2.5" />
+            <circle cx="34" cy="15" r="11" stroke="#FFFFFF" stroke-width="2.5" />
+            <circle cx="53" cy="15" r="11" stroke="#FFFFFF" stroke-width="2.5" />
+            <circle cx="72" cy="15" r="11" stroke="#BB0A30" stroke-width="2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-meta">
+            <span class="pill-audi">Driver Audi • Corvara / Cortina</span>
+            <span class="period-tag">Lun 14 dic 2026 – Dom 4 apr 2027 • 16 Settimane (112 giorni)</span>
+          </div>
+          <h1 class="app-title">Calendario Disponibilità, Conferme Audi &amp; Calcolo Compensi</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btnCopyTop" class="btn btn-primary">
+          Copia messaggio per Stefania
+        </button>
+        <button type="button" id="btnExportCsv" class="btn btn-dark">
+          Esporta CSV
+        </button>
+        <button type="button" id="btnExportJson" class="btn btn-dark">
+          Esporta JSON
+        </button>
+        <button type="button" id="btnPrint" class="btn btn-dark">
+          Stampa
+        </button>
+        <button type="button" id="btnOpenReset" class="btn btn-danger-outline">
+          Ripristina predefiniti
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content container">
+
+    <!-- 1. SEZIONE ECONOMICA E CALCOLO TRASFERTE A BLOCCHI CONTIGUI -->
+    <section class="card" aria-label="Calcolo Compensi e Costi Trasferta">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Quadro Economico: Compensi &amp; Rimborso Trasferte a Blocchi</h2>
+          <p class="section-subtitle">
+            Separazione netta tra giorni <strong>Confermati Audi</strong> e giorni con disponibilità <strong>DISP in attesa</strong> (nessun doppio conteggio). Regola trasferte: <strong>1 trasferta = 1 blocco di giorni lavorativi consecutivi</strong> (320 km A/R per blocco).
+          </p>
+        </div>
+      </div>
+
+      <!-- Riga 1: Tariffa giornaliera + Compenso Certo + Compenso Possibile -->
+      <div class="econ-top-row">
+        <div class="daily-rate-box">
+          <label for="inputDailyRate" class="field-label">Compenso giornaliero (€ / giorno)</label>
+          <div class="input-with-unit">
+            <input
+              id="inputDailyRate"
+              type="number"
+              min="0"
+              step="5"
+              value="220"
+              class="num-input"
+            />
+            <span class="input-unit">€</span>
+          </div>
+          <span style="font-size: 11.5px; color: #64748b; margin-top: 6px;">
+            Preimpostato a 220 € / giorno.
+          </span>
+        </div>
+
+        <div class="kpi-compenso-certo">
+          <span class="kpi-overline" style="color: #065f46;">Compenso Certo (Confermati Audi)</span>
+          <div id="valCompensoCerto" class="kpi-value" style="color: #064e3b;">0 €</div>
+          <div id="subCompensoCerto" class="kpi-sub" style="color: #047857;">0 giorni confermati × 220 €</div>
+        </div>
+
+        <div class="kpi-compenso-possibile">
+          <span class="kpi-overline" style="color: #92400e;">Compenso Possibile (DISP in attesa di conferma)</span>
+          <div id="valCompensoPossibile" class="kpi-value" style="color: #78350f;">0 €</div>
+          <div id="subCompensoPossibile" class="kpi-sub" style="color: #92400e;">
+            0 giorni DISP non confermati × 220 € • (Inoltre: 0 gg OPZ non conf.)
+          </div>
+        </div>
+      </div>
+
+      <!-- Riga 2: Due riquadri affiancati Costi Trasferta (320 km fissi/blocco, solo tariffa editabile) -->
+      <div class="transfer-grid">
+        <!-- Riquadro Verde: Costi Trasferta Sicuri -->
+        <div class="transfer-card transfer-card-safe">
+          <div class="transfer-head">
+            <div>
+              <h3 class="transfer-title">Costi Trasferta Sicuri (Giorni Confermati Audi)</h3>
+              <p id="subTransferSafe" class="transfer-subtitle">
+                Calcolo su <strong>0</strong> trasferte per blocchi di lavoro confermati (1 blocco = sequenza di giorni consecutivi • 0 gg confermati Audi).
+              </p>
+            </div>
+            <div class="transfer-total-box">
+              <div class="transfer-total-label" style="color: #047857;">Totale Trasferta Sicura</div>
+              <div id="valTransferSafe" class="transfer-total-amount" style="color: #064e3b;">0 €</div>
+            </div>
+          </div>
+
+          <div class="transfer-controls">
+            <div class="fixed-param-box">
+              <div class="fixed-param-title">Distanza fissa per blocco</div>
+              <div class="fixed-param-value">320 km totali / trasferta (1 trasferta per blocco)</div>
+            </div>
+            <div>
+              <label for="inputRateKmSafe" class="field-label">Tariffa (€ / km)</label>
+              <div class="input-with-unit">
+                <input
+                  id="inputRateKmSafe"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0.40"
+                  class="num-input"
+                />
+                <span class="input-unit">€/km</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="formulaTransferSafe" class="formula-line">
+            Formula: 0 trasferte × 320 km × 0,40 €/km = 0 €
+          </div>
+        </div>
+
+        <!-- Riquadro Ambra: Costi Trasferta In Attesa di Conferma -->
+        <div class="transfer-card transfer-card-pending">
+          <div class="transfer-head">
+            <div>
+              <h3 class="transfer-title">Costi Trasferta In Attesa di Conferma</h3>
+              <p id="subTransferPending" class="transfer-subtitle">
+                Calcolo su <strong>0</strong> trasferte per blocchi di lavoro DISP in attesa (1 blocco = sequenza di giorni consecutivi • 0 gg DISP non confermati).
+              </p>
+            </div>
+            <div class="transfer-total-box">
+              <div class="transfer-total-label" style="color: #b45309;">Totale Trasferta Possibile</div>
+              <div id="valTransferPending" class="transfer-total-amount" style="color: #78350f;">0 €</div>
+            </div>
+          </div>
+
+          <div class="transfer-controls">
+            <div class="fixed-param-box">
+              <div class="fixed-param-title">Distanza fissa per blocco</div>
+              <div class="fixed-param-value">320 km totali / trasferta (1 trasferta per blocco)</div>
+            </div>
+            <div>
+              <label for="inputRateKmPending" class="field-label">Tariffa (€ / km)</label>
+              <div class="input-with-unit">
+                <input
+                  id="inputRateKmPending"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0.40"
+                  class="num-input"
+                />
+                <span class="input-unit">€/km</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="formulaTransferPending" class="formula-line">
+            Formula: 0 trasferte × 320 km × 0,40 €/km = 0 €
+          </div>
+        </div>
+      </div>
+
+      <!-- Riga 3: Riquadri Riepilogativi Finali -->
+      <div class="final-totals-grid">
+        <div class="final-box final-box-certo">
+          <span class="final-label">Totale Certo (Confermato Audi)</span>
+          <div id="valTotaleCerto" class="final-amount">0 €</div>
+          <div id="subTotaleCerto" class="final-detail">Compenso Certo 0 € + Trasferta Sicura 0 €</div>
+        </div>
+
+        <div class="final-box final-box-attesa">
+          <span class="final-label">Totale In Attesa (Disponibilità DISP)</span>
+          <div id="valTotaleAttesa" class="final-amount">0 €</div>
+          <div id="subTotaleAttesa" class="final-detail">Compenso Possibile 0 € + Trasferta In Attesa 0 €</div>
+        </div>
+
+        <div class="final-box final-box-potenziale">
+          <span class="final-label" style="color: #fda4af;">Totale Potenziale Complessivo</span>
+          <div id="valTotalePotenziale" class="final-amount">0 €</div>
+          <div id="subTotalePotenziale" class="final-detail">Somma Totale Certo + Totale In Attesa</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONTATORI RAPIDI CLICCABILI -->
+    <section class="counters-bar no-print" aria-label="Contatori giornate">
+      <button type="button" class="counter-pill" data-filter="CONF">
+        <div>
+          <span class="counter-tag" style="background:#047857; color:#fff;">CONFERMATI AUDI</span>
+          <span class="counter-desc">Giorni confermati</span>
+        </div>
+        <span id="cntConfirmed" class="counter-num" style="color:#064e3b;">0</span>
+      </button>
+
+      <button type="button" class="counter-pill" data-filter="DISP">
+        <div>
+          <span class="counter-tag" style="background:#d1fae5; color:#065f46;">DISP (in attesa)</span>
+          <span class="counter-desc">Disponibili non conf.</span>
+        </div>
+        <span id="cntDispPending" class="counter-num" style="color:#059669;">0</span>
+      </button>
+
+      <button type="button" class="counter-pill" data-filter="OPZ">
+        <div>
+          <span class="counter-tag" style="background:#fef3c7; color:#92400e;">OPZ</span>
+          <span class="counter-desc">Giorni opzionali</span>
+        </div>
+        <span id="cntOpz" class="counter-num" style="color:#d97706;">0</span>
+      </button>
+
+      <button type="button" class="counter-pill" data-filter="NO">
+        <div>
+          <span class="counter-tag" style="background:#ffe4e6; color:#9f1239;">NO</span>
+          <span class="counter-desc">Non disponibili</span>
+        </div>
+        <span id="cntNo" class="counter-num" style="color:#e11d48;">0</span>
+      </button>
+
+      <button type="button" class="counter-pill" data-filter="ALL">
+        <div>
+          <span class="counter-tag" style="background:#e2e8f0; color:#334155;">NEUTRI / VUOTI</span>
+          <span class="counter-desc">Giorni da definire</span>
+        </div>
+        <span id="cntEmpty" class="counter-num" style="color:#475569;">0</span>
+      </button>
+    </section>
+
+    <!-- 3. CALENDARIO COMPLETO 16 SETTIMANE (112 GIORNI: LUN - DOM) -->
+    <section class="card" aria-label="Calendario 16 settimane">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Calendario Completo: 16 Settimane (Lun 14 dic 2026 – Dom 4 apr 2027)</h2>
+          <p class="section-subtitle">
+            Clicca sul pulsante stato di un giorno per ciclare tra <strong>DISP → OPZ → NO → Vuoto</strong>. Spunta <strong>Conf. Audi</strong> quando una giornata viene confermata ufficialmente.
+          </p>
+        </div>
+
+        <div class="legend-inline no-print">
+          <span>Stati:</span>
+          <span class="legend-chip" style="background:#059669; color:#fff;">DISP</span>
+          <span class="legend-chip" style="background:#d97706; color:#fff;">OPZ</span>
+          <span class="legend-chip" style="background:#e11d48; color:#fff;">NO</span>
+          <span class="legend-chip" style="background:#e2e8f0; color:#334155;">Vuoto</span>
+          <span class="legend-chip" style="background:#047857; color:#fff;">✓ Conf. Audi</span>
+        </div>
+      </div>
+
+      <!-- Barra Filtri Settimane -->
+      <div class="toolbar-row no-print" style="margin-bottom: 14px;">
+        <div class="filter-group" role="group" aria-label="Filtra settimane">
+          <button type="button" class="filter-btn active" data-filter="ALL">Tutte le settimane (16)</button>
+          <button type="button" class="filter-btn" data-filter="CONF">Con Confermati Audi</button>
+          <button type="button" class="filter-btn" data-filter="DISP">Con DISP</button>
+          <button type="button" class="filter-btn" data-filter="OPZ">Con OPZ</button>
+          <button type="button" class="filter-btn" data-filter="NO">Con NO</button>
+        </div>
+
+        <div class="search-and-legend">
+          <input
+            type="text"
+            id="inputSearchWeek"
+            class="search-input"
+            placeholder="Cerca data o nota (es. Vicenza, mar)..."
+            aria-label="Cerca nelle settimane"
+          />
+        </div>
+      </div>
+
+      <!-- Griglia 16 Settimane x 7 Giorni -->
+      <div class="calendar-wrapper">
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>Settimana &amp; Note</th>
+              <th>Lunedì</th>
+              <th>Martedì</th>
+              <th>Mercoledì</th>
+              <th>Giovedì</th>
+              <th>Venerdì</th>
+              <th>Sabato</th>
+              <th>Domenica</th>
+            </tr>
+          </thead>
+          <tbody id="calendarTbody">
+            <!-- Renderizzato immediatamente all'avvio via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyFilterNotice" class="empty-filter-box">
+        <p style="font-weight: 700; font-size: 14px; color: #1e293b;">Nessuna settimana corrisponde al filtro selezionato.</p>
+        <button type="button" id="btnResetFilters" class="btn btn-light" style="margin-top: 10px;">
+          Mostra tutte le 16 settimane
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. RIEPILOGO PER STEFANIA -->
+    <section class="card no-print" aria-label="Messaggio riepilogativo per Stefania">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Messaggio &amp; Riepilogo Pronto per Stefania</h2>
+          <p class="section-subtitle">
+            Generato automaticamente in base ai 112 giorni del calendario (date disponibili DISP, opzionali OPZ, confermate da Audi e periodi di indisponibilità).
+          </p>
+        </div>
+        <button type="button" id="btnCopyBottom" class="btn btn-primary">
+          Copia messaggio per Stefania
+        </button>
+      </div>
+
+      <textarea id="summaryOutput" class="summary-textarea" readonly aria-label="Riepilogo testuale"></textarea>
+    </section>
+
+  </main>
+
+  <footer class="app-footer no-print">
+    Driver Audi — Corvara / Cortina (14 dicembre 2026 – 4 aprile 2027) • Salvataggio locale automatico attivo (<code>audi_driver_calendar_v6_fresh</code>).
+  </footer>
+
+  <!-- Modale di conferma Ripristino Predefiniti -->
+  <div id="resetModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 id="resetModalTitle" class="modal-title">Ripristinare il calendario predefinito?</h3>
+      <p class="modal-desc">
+        Tutti i 112 giorni torneranno alla configurazione iniziale (weekend DISP dal 18 dic al 4 apr, venerdì OPZ, festività 25 dic / 1 gen e impegni 15–19 gen e 5–7 mar impostati su NO, nessuna conferma Audi spuntata).
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelReset" class="btn btn-light">Annulla</button>
+        <button type="button" id="btnConfirmReset" class="btn btn-primary">Sì, ripristina tutto</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         COSTANTI E CONFIGURAZIONE RIGOROSA
+         ======================================================================== */
+      var STORAGE_KEY = 'audi_driver_calendar_v6_fresh';
+      var KM_PER_TRANSFER_BLOCK = 320;
+      var TOTAL_DAYS_EXPECTED = 112; // 16 settimane * 7 giorni
+      var START_ISO = '2026-12-14';
+      var END_ISO = '2027-04-04';
+
+      var VALID_STATUSES = ['DISP', 'OPZ', 'NO', ''];
+      var STATUS_CYCLE = ['DISP', 'OPZ', 'NO', ''];
+
+      var MONTHS_SHORT_IT = [
+        'gen', 'feb', 'mar', 'apr', 'mag', 'giu',
+        'lug', 'ago', 'set', 'ott', 'nov', 'dic'
+      ];
+      var WEEKDAYS_SHORT_IT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+
+      /* ========================================================================
+         UTILITY DATE (UTC PURO PER EVITARE QUALSIASI BUG DI FUSO ORARIO / ORA LEGALE)
+         ======================================================================== */
+      function parseIsoToUtcDate(isoStr) {
+        var parts = isoStr.split('-');
+        return new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+      }
+
+      function formatUtcDateToIso(utcDate) {
+        var y = utcDate.getUTCFullYear();
+        var m = String(utcDate.getUTCMonth() + 1).padStart(2, '0');
+        var d = String(utcDate.getUTCDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function formatLabelIt(utcDate) {
+        var d = utcDate.getUTCDate();
+        var m = MONTHS_SHORT_IT[utcDate.getUTCMonth()];
+        return d + ' ' + m;
+      }
+
+      function addDaysUtc(utcDate, daysToAdd) {
+        var copy = new Date(utcDate.getTime());
+        copy.setUTCDate(copy.getUTCDate() + daysToAdd);
+        return copy;
+      }
+
+      /* ========================================================================
+         GENERAZIONE DATI PREDEFINITI (112 GIORNI ESATTI DAL 2026-12-14 AL 2027-04-04)
+         ======================================================================== */
+      function buildDefaultState() {
+        var startUtc = parseIsoToUtcDate(START_ISO);
+        var days = [];
+
+        // Set di date specifiche in stato "NO"
+        var explicitNoDates = {
+          '2026-12-25': true, // Natale
+          '2027-01-01': true, // Capodanno
+          '2027-01-15': true, // Blocco Fiera Vicenza + Mezza Maratona
+          '2027-01-16': true,
+          '2027-01-17': true,
+          '2027-01-18': true,
+          '2027-01-19': true,
+          '2027-03-05': true, // Blocco Trasferta GF Strade Bianche
+          '2027-03-06': true,
+          '2027-03-07': true
+        };
+
+        for (var i = 0; i < TOTAL_DAYS_EXPECTED; i++) {
+          var currentUtc = addDaysUtc(startUtc, i);
+          var iso = formatUtcDateToIso(currentUtc);
+          var weekIndex = Math.floor(i / 7); // 0..15
+          var dayOfWeekIndex = i % 7;        // 0 = Lun ... 4 = Ven, 5 = Sab, 6 = Dom
+
+          var initialStatus = '';
+
+          if (explicitNoDates[iso]) {
+            initialStatus = 'NO';
+          } else if (iso >= '2026-12-18') {
+            if (dayOfWeekIndex === 5 || dayOfWeekIndex === 6) {
+              // Tutti gli altri Sabati e Domeniche dal 18 dic al 4 apr
+              initialStatus = 'DISP';
+            } else if (dayOfWeekIndex === 4) {
+              // Tutti gli altri Venerdì dal 18 dic al 4 apr
+              initialStatus = 'OPZ';
+            }
+          }
+
+          days.push({
+            index: i,
+            iso: iso,
+            label: formatLabelIt(currentUtc),
+            weekdayShort: WEEKDAYS_SHORT_IT[dayOfWeekIndex],
+            dayOfWeekIndex: dayOfWeekIndex,
+            weekIndex: weekIndex,
+            status: initialStatus,
+            confirmedByAudi: false
+          });
+        }
+
+        // Note settimanali precompilate (16 settimane: indice 0..15)
+        var weekNotes = [];
+        for (var w = 0; w < 16; w++) {
+          weekNotes.push('');
+        }
+        weekNotes[0] = 'Inizio finestra operativa dal 18 dic';
+        weekNotes[1] = 'Ven 25 dic (Natale): NO';
+        weekNotes[2] = 'Ven 1 gen (Capodanno): NO';
+        weekNotes[4] = 'Blocco 15–19 gen: Fiera di Vicenza + Mezza Maratona di Vicenza dom 17 gen';
+        weekNotes[5] = 'Lun 18 – Mar 19 gen: Fiera di Vicenza (NO)';
+        weekNotes[11] = '5–7 mar: Trasferta GF Strade Bianche';
+        weekNotes[15] = 'Chiusura periodo dom 4 apr';
+
+        return {
+          schemaVersion: 6,
+          days: days,
+          weekNotes: weekNotes,
+          economics: {
+            dailyRate: 220,
+            rateKmSafe: 0.40,
+            rateKmPending: 0.40
+          }
+        };
+      }
+
+      /* ========================================================================
+         VALIDAZIONE RIGOROSA E CARICAMENTO DA LOCALSTORAGE
+         ======================================================================== */
+      function sanitizeNonNegativeNumber(val, fallback) {
+        var n = Number(val);
+        if (!Number.isFinite(n) || n < 0) {
+          return fallback;
+        }
+        return n;
+      }
+
+      function validateAndHydrateState(candidate) {
+        if (!candidate || typeof candidate !== 'object') {
+          return null;
+        }
+        if (!Array.isArray(candidate.days) || candidate.days.length !== TOTAL_DAYS_EXPECTED) {
+          return null;
+        }
+
+        var reference = buildDefaultState();
+
+        // Verifica corrispondenza esatta giorno per giorno dal 2026-12-14 al 2027-04-04
+        for (var i = 0; i < TOTAL_DAYS_EXPECTED; i++) {
+          var savedDay = candidate.days[i];
+          var refDay = reference.days[i];
+
+          if (!savedDay || typeof savedDay !== 'object') {
+            return null;
+          }
+          if (savedDay.iso !== refDay.iso) {
+            return null;
+          }
+          if (VALID_STATUSES.indexOf(savedDay.status) === -1) {
+            return null;
+          }
+          if (typeof savedDay.confirmedByAudi !== 'boolean') {
+            return null;
+          }
+
+          refDay.status = savedDay.status;
+          refDay.confirmedByAudi = savedDay.confirmedByAudi;
+        }
+
+        // Verifica note settimanali
+        if (Array.isArray(candidate.weekNotes) && candidate.weekNotes.length === 16) {
+          for (var w = 0; w < 16; w++) {
+            reference.weekNotes[w] = typeof candidate.weekNotes[w] === 'string'
+              ? candidate.weekNotes[w]
+              : '';
+          }
+        }
+
+        // Verifica parametri economici
+        if (candidate.economics && typeof candidate.economics === 'object') {
+          reference.economics.dailyRate = sanitizeNonNegativeNumber(candidate.economics.dailyRate, 220);
+          reference.economics.rateKmSafe = sanitizeNonNegativeNumber(candidate.economics.rateKmSafe, 0.40);
+          reference.economics.rateKmPending = sanitizeNonNegativeNumber(candidate.economics.rateKmPending, 0.40);
+        }
+
+        return reference;
+      }
+
+      function loadStateSafely() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            var fresh = buildDefaultState();
+            saveStateSafely(fresh);
+            return fresh;
+          }
+          var parsed = JSON.parse(raw);
+          var validated = validateAndHydrateState(parsed);
+          if (!validated) {
+            var fallback = buildDefaultState();
+            saveStateSafely(fallback);
+            return fallback;
+          }
+          return validated;
+        } catch (err) {
+          var emergencyState = buildDefaultState();
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(emergencyState));
+          } catch (ignore) {}
+          return emergencyState;
+        }
+      }
+
+      function saveStateSafely(stateObj) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+        } catch (err) {
+          // Ignora silenziosamente eventuali blocchi di storage privato senza interrompere la UI
+        }
+      }
+
+      /* ========================================================================
+         STATO IN MEMORIA DELL'APPLICAZIONE
+         ======================================================================== */
+      var appState = loadStateSafely();
+      var uiFilter = {
+        mode: 'ALL', // 'ALL' | 'CONF' | 'DISP' | 'OPZ' | 'NO'
+        query: ''
+      };
+
+      /* ========================================================================
+         CALCOLO BLOCCHI CONTIGUI E METRICHE ECONOMICHE
+         Regola: scorrendo tutti i 112 giorni in ordine cronologico (inclusi passaggi
+         Domenica -> Lunedì), ogni sequenza ininterrotta di giorni consecutivi che
+         soddisfa la condizione conta come 1 blocco = 1 trasferta.
+         ======================================================================== */
+      function countContiguousBlocks(daysArray, predicateFn) {
+        var blockCount = 0;
+        var insideBlock = false;
+        var blocksList = [];
+        var currentStart = null;
+        var currentEnd = null;
+        var currentDaysCount = 0;
+
+        for (var i = 0; i < daysArray.length; i++) {
+          var d = daysArray[i];
+          var matches = Boolean(predicateFn(d));
+          if (matches) {
+            if (!insideBlock) {
+              insideBlock = true;
+              blockCount += 1;
+              currentStart = d;
+              currentEnd = d;
+              currentDaysCount = 1;
+            } else {
+              currentEnd = d;
+              currentDaysCount += 1;
+            }
+          } else {
+            if (insideBlock) {
+              blocksList.push({
+                start: currentStart,
+                end: currentEnd,
+                length: currentDaysCount
+              });
+              insideBlock = false;
+              currentStart = null;
+              currentEnd = null;
+              currentDaysCount = 0;
+            }
+          }
+        }
+
+        if (insideBlock && currentStart) {
+          blocksList.push({
+            start: currentStart,
+            end: currentEnd,
+            length: currentDaysCount
+          });
+        }
+
+        return {
+          count: blockCount,
+          blocks: blocksList
+        };
+      }
+
+      function computeMetrics() {
+        var days = appState.days;
+        var dailyRate = sanitizeNonNegativeNumber(appState.economics.dailyRate, 220);
+        var rateKmSafe = sanitizeNonNegativeNumber(appState.economics.rateKmSafe, 0.40);
+        var rateKmPending = sanitizeNonNegativeNumber(appState.economics.rateKmPending, 0.40);
+
+        var confirmedDaysCount = 0;
+        var dispPendingDaysCount = 0; // status === 'DISP' && !confirmedByAudi
+        var opzPendingDaysCount = 0;  // status === 'OPZ' && !confirmedByAudi
+        var opzTotalCount = 0;
+        var noTotalCount = 0;
+        var emptyTotalCount = 0;
+
+        for (var i = 0; i < days.length; i++) {
+          var d = days[i];
+          if (d.confirmedByAudi) {
+            confirmedDaysCount += 1;
+          } else if (d.status === 'DISP') {
+            dispPendingDaysCount += 1;
+          } else if (d.status === 'OPZ') {
+            opzPendingDaysCount += 1;
+          }
+
+          if (d.status === 'OPZ') opzTotalCount += 1;
+          if (d.status === 'NO') noTotalCount += 1;
+          if (d.status === '') emptyTotalCount += 1;
+        }
+
+        // XX = blocchi contigui confermati da Audi
+        var safeBlocksObj = countContiguousBlocks(days, function (day) {
+          return day.confirmedByAudi === true;
+        });
+
+        // YY = blocchi contigui DISP non ancora confermati da Audi
+        var pendingBlocksObj = countContiguousBlocks(days, function (day) {
+          return day.status === 'DISP' && day.confirmedByAudi === false;
+        });
+
+        var xxTransfersSafe = safeBlocksObj.count;
+        var yyTransfersPending = pendingBlocksObj.count;
+
+        var compensoCerto = confirmedDaysCount * dailyRate;
+        var compensoPossibile = dispPendingDaysCount * dailyRate;
+
+        var transferCostSafe = xxTransfersSafe * KM_PER_TRANSFER_BLOCK * rateKmSafe;
+        var transferCostPending = yyTransfersPending * KM_PER_TRANSFER_BLOCK * rateKmPending;
+
+        var totaleCerto = compensoCerto + transferCostSafe;
+        var totaleInAttesa = compensoPossibile + transferCostPending;
+        var totalePotenziale = totaleCerto + totaleInAttesa;
+
+        return {
+          dailyRate: dailyRate,
+          rateKmSafe: rateKmSafe,
+          rateKmPending: rateKmPending,
+          confirmedDaysCount: confirmedDaysCount,
+          dispPendingDaysCount: dispPendingDaysCount,
+          opzPendingDaysCount: opzPendingDaysCount,
+          opzTotalCount: opzTotalCount,
+          noTotalCount: noTotalCount,
+          emptyTotalCount: emptyTotalCount,
+          xxTransfersSafe: xxTransfersSafe,
+          yyTransfersPending: yyTransfersPending,
+          safeBlocks: safeBlocksObj.blocks,
+          pendingBlocks: pendingBlocksObj.blocks,
+          compensoCerto: compensoCerto,
+          compensoPossibile: compensoPossibile,
+          transferCostSafe: transferCostSafe,
+          transferCostPending: transferCostPending,
+          totaleCerto: totaleCerto,
+          totaleInAttesa: totaleInAttesa,
+          totalePotenziale: totalePotenziale
+        };
+      }
+
+      /* ========================================================================
+         FORMATTAZIONE VALUTA E NUMERI IN ITALIANO
+         ======================================================================== */
+      function formatEuro(val) {
+        var num = Number.isFinite(val) ? val : 0;
+        var hasCents = Math.abs(num - Math.round(num)) > 0.004;
+        return num.toLocaleString('it-IT', {
+          minimumFractionDigits: hasCents ? 2 : 0,
+          maximumFractionDigits: 2
+        }) + ' €';
+      }
+
+      function formatRateIt(val) {
+        var num = Number.isFinite(val) ? val : 0;
+        return num.toLocaleString('it-IT', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      /* ========================================================================
+         NOTIFICHE TOAST
+         ======================================================================== */
+      function showToast(msg) {
+        var stack = document.getElementById('toastStack');
+        if (!stack) return;
+        var item = document.createElement('div');
+        item.className = 'toast-item';
+        item.textContent = msg;
+        stack.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode) {
+            item.parentNode.removeChild(item);
+          }
+        }, 2600);
+      }
+
+      /* ========================================================================
+         AGGIORNAMENTO QUADRO ECONOMICO E CONTATORI
+         ======================================================================== */
+      function renderEconomicsAndCounters() {
+        var m = computeMetrics();
+
+        // Sincronizza input se non sono attualmente focalizzati dall'utente
+        var inDaily = document.getElementById('inputDailyRate');
+        var inSafe = document.getElementById('inputRateKmSafe');
+        var inPend = document.getElementById('inputRateKmPending');
+
+        if (inDaily && document.activeElement !== inDaily) {
+          inDaily.value = String(m.dailyRate);
+        }
+        if (inSafe && document.activeElement !== inSafe) {
+          inSafe.value = String(m.rateKmSafe);
+        }
+        if (inPend && document.activeElement !== inPend) {
+          inPend.value = String(m.rateKmPending);
+        }
+
+        // Compenso Certo e Possibile
+        document.getElementById('valCompensoCerto').textContent = formatEuro(m.compensoCerto);
+        document.getElementById('subCompensoCerto').textContent =
+          m.confirmedDaysCount + ' giorni confermati Audi × ' + formatEuro(m.dailyRate);
+
+        document.getElementById('valCompensoPossibile').textContent = formatEuro(m.compensoPossibile);
+        document.getElementById('subCompensoPossibile').textContent =
+          m.dispPendingDaysCount + ' gg DISP non confermati × ' + formatEuro(m.dailyRate) +
+          ' • (Informativo: ' + m.opzPendingDaysCount + ' gg OPZ non conf.)';
+
+        // Riquadro 1: Costi Trasferta Sicuri
+        document.getElementById('subTransferSafe').innerHTML =
+          'Calcolo su <strong>' + m.xxTransfersSafe + '</strong> trasferte per blocchi di lavoro confermati ' +
+          '(1 blocco = sequenza di giorni consecutivi • <strong>' + m.confirmedDaysCount + '</strong> gg confermati Audi).';
+        document.getElementById('valTransferSafe').textContent = formatEuro(m.transferCostSafe);
+        document.getElementById('formulaTransferSafe').textContent =
+          'Formula: ' + m.xxTransfersSafe + ' trasferte × ' + KM_PER_TRANSFER_BLOCK + ' km × ' +
+          formatRateIt(m.rateKmSafe) + ' €/km = ' + formatEuro(m.transferCostSafe);
+
+        // Riquadro 2: Costi Trasferta In Attesa di Conferma
+        document.getElementById('subTransferPending').innerHTML =
+          'Calcolo su <strong>' + m.yyTransfersPending + '</strong> trasferte per blocchi di lavoro DISP in attesa ' +
+          '(1 blocco = sequenza di giorni consecutivi • <strong>' + m.dispPendingDaysCount + '</strong> gg DISP non confermati).';
+        document.getElementById('valTransferPending').textContent = formatEuro(m.transferCostPending);
+        document.getElementById('formulaTransferPending').textContent =
+          'Formula: ' + m.yyTransfersPending + ' trasferte × ' + KM_PER_TRANSFER_BLOCK + ' km × ' +
+          formatRateIt(m.rateKmPending) + ' €/km = ' + formatEuro(m.transferCostPending);
+
+        // 3 Totali Finali
+        document.getElementById('valTotaleCerto').textContent = formatEuro(m.totaleCerto);
+        document.getElementById('subTotaleCerto').textContent =
+          'Compenso Certo ' + formatEuro(m.compensoCerto) + ' + Trasferta Sicura ' + formatEuro(m.transferCostSafe);
+
+        document.getElementById('valTotaleAttesa').textContent = formatEuro(m.totaleInAttesa);
+        document.getElementById('subTotaleAttesa').textContent =
+          'Compenso Possibile ' + formatEuro(m.compensoPossibile) + ' + Trasferta In Attesa ' + formatEuro(m.transferCostPending);
+
+        document.getElementById('valTotalePotenziale').textContent = formatEuro(m.totalePotenziale);
+        document.getElementById('subTotalePotenziale').textContent =
+          'Certo (' + formatEuro(m.totaleCerto) + ') + In Attesa (' + formatEuro(m.totaleInAttesa) + ')';
+
+        // Contatori rapidi
+        document.getElementById('cntConfirmed').textContent = String(m.confirmedDaysCount);
+        document.getElementById('cntDispPending').textContent = String(m.dispPendingDaysCount);
+        document.getElementById('cntOpz').textContent = String(m.opzTotalCount);
+        document.getElementById('cntNo').textContent = String(m.noTotalCount);
+        document.getElementById('cntEmpty').textContent = String(m.emptyTotalCount);
+
+        // Evidenziazione pulsanti filtro attivi
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        for (var b = 0; b < filterBtns.length; b++) {
+          var btn = filterBtns[b];
+          if (btn.getAttribute('data-filter') === uiFilter.mode) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+
+        var counterPills = document.querySelectorAll('.counter-pill');
+        for (var c = 0; c < counterPills.length; c++) {
+          var pill = counterPills[c];
+          var fAttr = pill.getAttribute('data-filter');
+          if (fAttr !== 'ALL' && fAttr === uiFilter.mode) {
+            pill.classList.add('active-filter');
+          } else {
+            pill.classList.remove('active-filter');
+          }
+        }
+      }
+
+      /* ========================================================================
+         RENDERING DELLA GRIGLIA DEI 112 GIORNI (16 SETTIMANE DA LUN A DOM)
+         ======================================================================== */
+      function weekMatchesFilter(weekIdx, weekDays, noteText) {
+        if (uiFilter.mode === 'CONF') {
+          var hasConf = weekDays.some(function (d) { return d.confirmedByAudi; });
+          if (!hasConf) return false;
+        } else if (uiFilter.mode === 'DISP') {
+          var hasDisp = weekDays.some(function (d) { return d.status === 'DISP'; });
+          if (!hasDisp) return false;
+        } else if (uiFilter.mode === 'OPZ') {
+          var hasOpz = weekDays.some(function (d) { return d.status === 'OPZ'; });
+          if (!hasOpz) return false;
+        } else if (uiFilter.mode === 'NO') {
+          var hasNo = weekDays.some(function (d) { return d.status === 'NO'; });
+          if (!hasNo) return false;
+        }
+
+        var q = uiFilter.query.trim().toLowerCase();
+        if (q !== '') {
+          var inNote = (noteText || '').toLowerCase().indexOf(q) !== -1;
+          var inWeekNum = ('settimana ' + (weekIdx + 1)).indexOf(q) !== -1 || ('s' + (weekIdx + 1)).indexOf(q) !== -1;
+          var inDates = weekDays.some(function (d) {
+            return d.label.toLowerCase().indexOf(q) !== -1 || d.iso.indexOf(q) !== -1;
+          });
+          if (!inNote && !inWeekNum && !inDates) {
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      function getStatusMeta(status) {
+        if (status === 'DISP') {
+          return { cardClass: 'status-DISP', btnClass: 'btn-st-DISP', text: 'DISP', desc: 'Disponibile' };
+        }
+        if (status === 'OPZ') {
+          return { cardClass: 'status-OPZ', btnClass: 'btn-st-OPZ', text: 'OPZ', desc: 'Opzionale' };
+        }
+        if (status === 'NO') {
+          return { cardClass: 'status-NO', btnClass: 'btn-st-NO', text: 'NO', desc: 'Non disp.' };
+        }
+        return { cardClass: 'status-EMPTY', btnClass: 'btn-st-EMPTY', text: '—', desc: 'Da definire' };
+      }
+
+      function renderCalendarGrid() {
+        var tbody = document.getElementById('calendarTbody');
+        var emptyNotice = document.getElementById('emptyFilterNotice');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+        var visibleWeeks = 0;
+
+        for (var w = 0; w < 16; w++) {
+          var weekStartIdx = w * 7;
+          var weekDays = appState.days.slice(weekStartIdx, weekStartIdx + 7);
+          var noteText = appState.weekNotes[w] || '';
+
+          if (!weekMatchesFilter(w, weekDays, noteText)) {
+            continue;
+          }
+
+          visibleWeeks += 1;
+
+          var tr = document.createElement('tr');
+
+          // Colonna 1: Info Settimana + Campo Nota
+          var tdInfo = document.createElement('td');
+          tdInfo.className = 'week-info-cell';
+
+          var badgeRow = document.createElement('div');
+          badgeRow.className = 'week-badge-row';
+
+          var numBadge = document.createElement('span');
+          numBadge.className = 'week-num-badge';
+          numBadge.textContent = 'Sett. ' + (w + 1);
+
+          var rangeSpan = document.createElement('span');
+          rangeSpan.className = 'week-range-text';
+          rangeSpan.textContent = weekDays[0].label + ' – ' + weekDays[6].label;
+
+          badgeRow.appendChild(numBadge);
+          badgeRow.appendChild(rangeSpan);
+
+          var noteArea = document.createElement('textarea');
+          noteArea.className = 'week-note-input';
+          noteArea.rows = 2;
+          noteArea.placeholder = 'Nota settimana ' + (w + 1) + '...';
+          noteArea.value = noteText;
+          noteArea.setAttribute('data-week-note', String(w));
+
+          tdInfo.appendChild(badgeRow);
+          tdInfo.appendChild(noteArea);
+          tr.appendChild(tdInfo);
+
+          // Colonne 2..8: Lunedì .. Domenica
+          for (var dIdx = 0; dIdx < 7; dIdx++) {
+            var dayObj = weekDays[dIdx];
+            var meta = getStatusMeta(dayObj.status);
+
+            var tdDay = document.createElement('td');
+
+            var card = document.createElement('div');
+            card.className = 'day-card ' + meta.cardClass + (dayObj.confirmedByAudi ? ' is-confirmed' : '');
+
+            // Riga superiore data
+            var topDiv = document.createElement('div');
+            topDiv.className = 'day-top';
+
+            var dateLbl = document.createElement('span');
+            dateLbl.className = 'day-date-label';
+            dateLbl.textContent = dayObj.label;
+
+            var wdShort = document.createElement('span');
+            wdShort.className = 'day-weekday-short';
+            wdShort.textContent = dayObj.weekdayShort;
+
+            topDiv.appendChild(dateLbl);
+            topDiv.appendChild(wdShort);
+
+            // Pulsante stato ciclico
+            var stBtn = document.createElement('button');
+            stBtn.type = 'button';
+            stBtn.className = 'status-cycle-btn ' + meta.btnClass;
+            stBtn.setAttribute('data-cycle-day', String(dayObj.index));
+            stBtn.setAttribute('title', 'Clicca per cambiare stato (' + dayObj.weekdayShort + ' ' + dayObj.label + ')');
+
+            var stCodeSpan = document.createElement('span');
+            stCodeSpan.textContent = meta.text;
+
+            var stDescSpan = document.createElement('span');
+            stDescSpan.style.fontWeight = '600';
+            stDescSpan.style.fontSize = '10px';
+            stDescSpan.style.opacity = '0.92';
+            stDescSpan.textContent = meta.desc;
+
+            stBtn.appendChild(stCodeSpan);
+            stBtn.appendChild(stDescSpan);
+
+            // Riga checkbox "Confermato Audi"
+            var confRow = document.createElement('div');
+            confRow.className = 'audi-confirm-row';
+
+            var confLabel = document.createElement('label');
+            confLabel.className = 'audi-confirm-label';
+
+            var confCb = document.createElement('input');
+            confCb.type = 'checkbox';
+            confCb.checked = dayObj.confirmedByAudi;
+            confCb.setAttribute('data-confirm-day', String(dayObj.index));
+
+            var confTxt = document.createElement('span');
+            confTxt.textContent = dayObj.confirmedByAudi ? 'Confermato' : 'Conf. Audi';
+
+            confLabel.appendChild(confCb);
+            confLabel.appendChild(confTxt);
+
+            if (dayObj.confirmedByAudi) {
+              var pill = document.createElement('span');
+              pill.className = 'confirmed-pill';
+              pill.textContent = 'AUDI';
+              confLabel.appendChild(pill);
+            }
+
+            confRow.appendChild(confLabel);
+
+            card.appendChild(topDiv);
+            card.appendChild(stBtn);
+            card.appendChild(confRow);
+
+            tdDay.appendChild(card);
+            tr.appendChild(tdDay);
+          }
+
+          tbody.appendChild(tr);
+        }
+
+        if (emptyNotice) {
+          emptyNotice.style.display = visibleWeeks === 0 ? 'block' : 'none';
+        }
+      }
+
+      /* ========================================================================
+         GENERAZIONE RIEPILOGO ORDINATO PER STEFANIA
+         ======================================================================== */
+      function formatBlockRange(block) {
+        if (block.start.iso === block.end.iso) {
+          return block.start.weekdayShort + ' ' + block.start.label;
+        }
+        return block.start.weekdayShort + ' ' + block.start.label + ' – ' +
+               block.end.weekdayShort + ' ' + block.end.label + ' (' + block.length + ' gg)';
+      }
+
+      function buildSummaryForStefania() {
+        var m = computeMetrics();
+        var days = appState.days;
+
+        var opzBlocks = countContiguousBlocks(days, function (d) {
+          return d.status === 'OPZ' && !d.confirmedByAudi;
+        }).blocks;
+
+        var noBlocks = countContiguousBlocks(days, function (d) {
+          return d.status === 'NO' && !d.confirmedByAudi;
+        }).blocks;
+
+        var lines = [];
+        lines.push('Ciao Stefania, ecco il riepilogo aggiornato delle mie disponibilità come Driver Audi (Corvara / Cortina) per il periodo 18 dicembre 2026 – 4 aprile 2027:');
+        lines.push('');
+
+        if (m.safeBlocks.length > 0) {
+          lines.push('GIORNATE GIÀ CONFERMATE AUDI (' + m.confirmedDaysCount + ' gg in ' + m.xxTransfersSafe + ' blocchi):');
+          for (var i = 0; i < m.safeBlocks.length; i++) {
+            lines.push('• ' + formatBlockRange(m.safeBlocks[i]));
+          }
+          lines.push('');
+        }
+
+        lines.push('DATE DISPONIBILI IN ATTESA DI CONFERMA (' + m.dispPendingDaysCount + ' gg in ' + m.yyTransfersPending + ' blocchi):');
+        if (m.pendingBlocks.length === 0) {
+          lines.push('• Nessuna ulteriore data DISP in attesa.');
+        } else {
+          for (var j = 0; j < m.pendingBlocks.length; j++) {
+            lines.push('• ' + formatBlockRange(m.pendingBlocks[j]));
+          }
+        }
+        lines.push('');
+
+        if (opzBlocks.length > 0) {
+          lines.push('DATE OPZIONALI DA CONCORDARE (' + m.opzPendingDaysCount + ' gg):');
+          for (var k = 0; k < opzBlocks.length; k++) {
+            lines.push('• ' + formatBlockRange(opzBlocks[k]));
+          }
+          lines.push('');
+        }
+
+        if (noBlocks.length > 0) {
+          lines.push('PERIODI / GIORNI NON DISPONIBILI:');
+          for (var n = 0; n < noBlocks.length; n++) {
+            lines.push('• ' + formatBlockRange(noBlocks[n]));
+          }
+          lines.push('');
+        }
+
+        lines.push('--------------------------------------------------');
+        lines.push('PROMEMORIA INTERNO QUADRO ECONOMICO:');
+        lines.push('• Compenso Certo (' + m.confirmedDaysCount + ' gg conf. × ' + formatEuro(m.dailyRate) + '): ' + formatEuro(m.compensoCerto));
+        lines.push('• Trasferte Sicure (' + m.xxTransfersSafe + ' blocchi × 320 km × ' + formatRateIt(m.rateKmSafe) + ' €/km): ' + formatEuro(m.transferCostSafe));
+        lines.push('• TOTALE CERTO: ' + formatEuro(m.totaleCerto));
+        lines.push('• Compenso Possibile DISP (' + m.dispPendingDaysCount + ' gg × ' + formatEuro(m.dailyRate) + '): ' + formatEuro(m.compensoPossibile));
+        lines.push('• Trasferte in Attesa (' + m.yyTransfersPending + ' blocchi × 320 km × ' + formatRateIt(m.rateKmPending) + ' €/km): ' + formatEuro(m.transferCostPending));
+        lines.push('• TOTALE IN ATTESA: ' + formatEuro(m.totaleInAttesa));
+        lines.push('• TOTALE POTENZIALE COMPLESSIVO: ' + formatEuro(m.totalePotenziale));
+
+        return lines.join('\n');
+      }
+
+      function renderSummaryText() {
+        var out = document.getElementById('summaryOutput');
+        if (out) {
+          out.value = buildSummaryForStefania();
+        }
+      }
+
+      function renderAll() {
+        renderEconomicsAndCounters();
+        renderCalendarGrid();
+        renderSummaryText();
+      }
+
+      /* ========================================================================
+         AZIONI UTENTE: COPIA, ESPORTA CSV/JSON, STAMPA, RESET
+         ======================================================================== */
+      function copySummaryToClipboard() {
+        var txt = buildSummaryForStefania();
+        var area = document.getElementById('summaryOutput');
+        if (area) {
+          area.value = txt;
+          area.focus();
+          area.select();
+        }
+
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+
+        if (ok) {
+          showToast('Messaggio per Stefania copiato negli appunti!');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(
+            function () { showToast('Messaggio per Stefania copiato negli appunti!'); },
+            function () { showToast('Testo selezionato: premi Ctrl+C / Cmd+C per copiarlo.'); }
+          );
+        } else {
+          showToast('Testo selezionato: premi Ctrl+C / Cmd+C per copiarlo.');
+        }
+      }
+
+      function exportCsv() {
+        var m = computeMetrics();
+        var escapeCell = function (v) {
+          var s = String(v == null ? '' : v);
+          if (s.indexOf(';') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1) {
+            return '"' + s.replace(/"/g, '""') + '"';
+          }
+          return s;
+        };
+
+        var rows = [
+          ['Settimana', 'Data ISO', 'Giorno', 'Data', 'Stato Disponibilità', 'Confermato Audi', 'Nota Settimana']
+        ];
+
+        for (var i = 0; i < appState.days.length; i++) {
+          var d = appState.days[i];
+          rows.push([
+            'Settimana ' + (d.weekIndex + 1),
+            d.iso,
+            d.weekdayShort,
+            d.label,
+            d.status || 'VUOTO',
+            d.confirmedByAudi ? 'SI' : 'NO',
+            appState.weekNotes[d.weekIndex] || ''
+          ]);
+        }
+
+        rows.push([]);
+        rows.push(['RIEPILOGO ECONOMICO', 'VALORE']);
+        rows.push(['Compenso Giornaliero (€)', m.dailyRate]);
+        rows.push(['Giorni Confermati Audi', m.confirmedDaysCount]);
+        rows.push(['Compenso Certo (€)', m.compensoCerto]);
+        rows.push(['Blocchi Trasferte Sicure (XX)', m.xxTransfersSafe]);
+        rows.push(['Costi Trasferta Sicuri (€)', m.transferCostSafe]);
+        rows.push(['TOTALE CERTO (€)', m.totaleCerto]);
+        rows.push(['Giorni DISP Non Confermati', m.dispPendingDaysCount]);
+        rows.push(['Compenso Possibile DISP (€)', m.compensoPossibile]);
+        rows.push(['Blocchi Trasferte In Attesa (YY)', m.yyTransfersPending]);
+        rows.push(['Costi Trasferta In Attesa (€)', m.transferCostPending]);
+        rows.push(['TOTALE IN ATTESA (€)', m.totaleInAttesa]);
+        rows.push(['TOTALE POTENZIALE COMPLESSIVO (€)', m.totalePotenziale]);
+
+        var csv = '\uFEFF' + rows.map(function (r) {
+          return r.map(escapeCell).join(';');
+        }).join('\n');
+
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'driver-audi-calendario-2026-2027.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Esportazione CSV completata.');
+      }
+
+      function exportJson() {
+        var m = computeMetrics();
+        var payload = {
+          storageKey: STORAGE_KEY,
+          periodo: START_ISO + ' / ' + END_ISO,
+          totaleGiorni: appState.days.length,
+          parametriEconomici: appState.economics,
+          kmFissiPerBloccoTrasferta: KM_PER_TRANSFER_BLOCK,
+          riepilogoCalcoli: {
+            giorniConfermatiAudi: m.confirmedDaysCount,
+            blocchiTrasferteSicure: m.xxTransfersSafe,
+            compensoCerto: m.compensoCerto,
+            costiTrasfertaSicuri: m.transferCostSafe,
+            totaleCerto: m.totaleCerto,
+            giorniDispInAttesa: m.dispPendingDaysCount,
+            blocchiTrasferteInAttesa: m.yyTransfersPending,
+            compensoPossibile: m.compensoPossibile,
+            costiTrasfertaInAttesa: m.transferCostPending,
+            totaleInAttesa: m.totaleInAttesa,
+            totalePotenzialeComplessivo: m.totalePotenziale
+          },
+          weekNotes: appState.weekNotes,
+          days: appState.days
+        };
+
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'driver-audi-calendario-2026-2027.json';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Esportazione JSON completata.');
+      }
+
+      /* ========================================================================
+         COLLEGAMENTO EVENTI (EVENT DELEGATION ROBUSTA)
+         ======================================================================== */
+      function bindEvents() {
+        var tbody = document.getElementById('calendarTbody');
+
+        // Click su pulsanti ciclo stato giorno
+        tbody.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-cycle-day]');
+          if (!btn) return;
+          var idx = Number(btn.getAttribute('data-cycle-day'));
+          if (!Number.isInteger(idx) || idx < 0 || idx >= appState.days.length) return;
+
+          var day = appState.days[idx];
+          var curPos = STATUS_CYCLE.indexOf(day.status);
+          var nextStatus = STATUS_CYCLE[(curPos + 1) % STATUS_CYCLE.length];
+          day.status = nextStatus;
+
+          saveStateSafely(appState);
+          renderAll();
+        });
+
+        // Spunta checkbox "Confermato Audi"
+        tbody.addEventListener('change', function (e) {
+          var cb = e.target.closest('[data-confirm-day]');
+          if (!cb) return;
+          var idx = Number(cb.getAttribute('data-confirm-day'));
+          if (!Number.isInteger(idx) || idx < 0 || idx >= appState.days.length) return;
+
+          appState.days[idx].confirmedByAudi = Boolean(cb.checked);
+          saveStateSafely(appState);
+          renderAll();
+        });
+
+        // Modifica nota della settimana (senza distruggere il focus mentre si digita)
+        tbody.addEventListener('input', function (e) {
+          var area = e.target.closest('[data-week-note]');
+          if (!area) return;
+          var wIdx = Number(area.getAttribute('data-week-note'));
+          if (!Number.isInteger(wIdx) || wIdx < 0 || wIdx >= 16) return;
+
+          appState.weekNotes[wIdx] = area.value;
+          saveStateSafely(appState);
+          renderSummaryText();
+        });
+
+        // Input economici
+        document.getElementById('inputDailyRate').addEventListener('input', function (e) {
+          appState.economics.dailyRate = sanitizeNonNegativeNumber(e.target.value, 0);
+          saveStateSafely(appState);
+          renderEconomicsAndCounters();
+          renderSummaryText();
+        });
+
+        document.getElementById('inputRateKmSafe').addEventListener('input', function (e) {
+          appState.economics.rateKmSafe = sanitizeNonNegativeNumber(e.target.value, 0);
+          saveStateSafely(appState);
+          renderEconomicsAndCounters();
+          renderSummaryText();
+        });
+
+        document.getElementById('inputRateKmPending').addEventListener('input', function (e) {
+          appState.economics.rateKmPending = sanitizeNonNegativeNumber(e.target.value, 0);
+          saveStateSafely(appState);
+          renderEconomicsAndCounters();
+          renderSummaryText();
+        });
+
+        // Filtri settimane e contatori cliccabili
+        var allFilterTriggers = document.querySelectorAll('[data-filter]');
+        for (var i = 0; i < allFilterTriggers.length; i++) {
+          allFilterTriggers[i].addEventListener('click', function (e) {
+            var target = e.currentTarget;
+            var mode = target.getAttribute('data-filter') || 'ALL';
+            if (target.classList.contains('counter-pill') && uiFilter.mode === mode && mode !== 'ALL') {
+              uiFilter.mode = 'ALL';
+            } else {
+              uiFilter.mode = mode;
+            }
+            renderAll();
+          });
+        }
+
+        // Ricerca testuale
+        document.getElementById('inputSearchWeek').addEventListener('input', function (e) {
+          uiFilter.query = e.target.value || '';
+          renderCalendarGrid();
+        });
+
+        document.getElementById('btnResetFilters').addEventListener('click', function () {
+          uiFilter.mode = 'ALL';
+          uiFilter.query = '';
+          document.getElementById('inputSearchWeek').value = '';
+          renderAll();
+        });
+
+        // Pulsanti Header e Footer
+        document.getElementById('btnCopyTop').addEventListener('click', copySummaryToClipboard);
+        document.getElementById('btnCopyBottom').addEventListener('click', copySummaryToClipboard);
+        document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+        document.getElementById('btnExportJson').addEventListener('click', exportJson);
+        document.getElementById('btnPrint').addEventListener('click', function () {
+          window.print();
+        });
+
+        // Modale Ripristino Predefiniti
+        var modal = document.getElementById('resetModal');
+        document.getElementById('btnOpenReset').addEventListener('click', function () {
+          modal.classList.add('open');
+        });
+        document.getElementById('btnCancelReset').addEventListener('click', function () {
+          modal.classList.remove('open');
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+          }
+        });
+        document.getElementById('btnConfirmReset').addEventListener('click', function () {
+          appState = buildDefaultState();
+          saveStateSafely(appState);
+          uiFilter.mode = 'ALL';
+          uiFilter.query = '';
+          document.getElementById('inputSearchWeek').value = '';
+          modal.classList.remove('open');
+          renderAll();
+          showToast('Calendario e parametri ripristinati ai valori predefiniti.');
+        });
+      }
+
+      /* ========================================================================
+         AVVIO IMMEDIATO GARANTITO
+         ======================================================================== */
+      function init() {
+        bindEvents();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
